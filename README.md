@@ -9,12 +9,61 @@ Tugas Besar 2 Dasar Inteligensi Artifisial. Proyek ini mengimplementasikan model
 
 ## Struktur repositori
 
-| Folder | Isi |
-| --- | --- |
-| [`src/`](src/) | Implementasi model dalam [klasifikasi](src/classification/) dan [regresi](src/regression/) |
-| [`data/`](data/) | Data latih, data uji, dan templat submission untuk masing-masing tugas |
-| [`output/`](output/) | Plot, model terlatih, status preprocessing, dan CSV prediksi |
-| [`docs/`](docs/) | Ruang untuk dokumentasi tambahan |
+```text
+IF3070_G09_YesWeRHackers/
+├── data/
+│   ├── classification/
+│   │   ├── sample_submission.csv
+│   │   ├── test.csv
+│   │   └── train.csv
+│   └── regression/
+│       ├── sample_submission.csv
+│       ├── test.csv
+│       └── train.csv
+├── docs/
+│   └── .gitkeep
+├── output/
+│   ├── classification/
+│   │   ├── bonus/
+│   │   │   ├── confusion_matrices.png
+│   │   │   ├── cost_vs_threshold.png
+│   │   │   ├── dtl_tree_topn_all.png
+│   │   │   ├── dtl_tree.png
+│   │   │   ├── lr_contour.gif
+│   │   │   ├── nb_feature_graph.png
+│   │   │   ├── optimizers.png
+│   │   │   └── sklearn_comparison.png
+│   │   ├── classification_eda.png
+│   │   ├── classification_error_analysis.png
+│   │   ├── classification_preprocessing_state.pkl
+│   │   ├── csls_knn_model.pkl
+│   │   └── submission.csv
+│   └── regression/
+│       ├── regression_eda.png
+│       ├── regression_error_analysis.png
+│       ├── regression_model.pkl
+│       ├── regression_optimizer_comparison.png
+│       ├── regression_preprocessing_state.pkl
+│       ├── regression_sklearn_comparison.png
+│       └── submission.csv
+├── src/
+│   ├── classification/
+│   │   ├── __init__.py
+│   │   ├── knn.py
+│   │   ├── logistic.py
+│   │   ├── naive_bayes.py
+│   │   └── tree.py
+│   ├── regression/
+│   │   ├── __init__.py
+│   │   ├── linear.py
+│   │   └── structured.py
+│   └── _serialization.py
+├── .gitignore
+├── classification.ipynb
+├── README.md
+├── regression.ipynb
+└── requirements.txt
+```
 
 ## Menjalankan notebook
 
