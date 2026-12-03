@@ -5,6 +5,8 @@ from pathlib import Path
 
 import numpy as np
 
+from .._serialization import load_model
+
 _LOG_2PI = float(np.log(2.0 * np.pi))
 _MAX_VAR = 1e300
 _MAX_QUAD = 1e300
@@ -260,4 +262,4 @@ class ScratchNaiveBayes:
     @classmethod
     def load(cls, path):
         with Path(path).open("rb") as source:
-            return pickle.load(source)
+            return load_model(source)

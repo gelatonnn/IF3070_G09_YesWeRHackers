@@ -7,6 +7,8 @@ from typing import Any
 
 import numpy as np
 
+from .._serialization import load_model
+
 
 def _is_missing_scalar(value: Any) -> bool:
     if value is None or type(value).__name__ in ("NAType", "NaTType"):
@@ -430,4 +432,4 @@ class ScratchDecisionTreeClassifier:
     @classmethod
     def load(cls, path):
         with Path(path).open("rb") as source:
-            return pickle.load(source)
+            return load_model(source)
