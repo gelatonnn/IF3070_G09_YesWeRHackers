@@ -5,6 +5,8 @@ from pathlib import Path
 
 import numpy as np
 
+from .._serialization import load_model
+
 _EPS = float(np.finfo(np.float64).eps)
 _CANCELLATION_TOL = 64.0 * _EPS
 _FIT_CHUNK_BYTES = 8 * 1024 * 1024
@@ -212,7 +214,7 @@ class ScratchKNNClassifier:
     @classmethod
     def load(cls, path):
         with Path(path).open("rb") as source:
-            return pickle.load(source)
+            return load_model(source)
 
 
 class ExponentialKNNClassifier(ScratchKNNClassifier):

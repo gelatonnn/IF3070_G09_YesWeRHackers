@@ -6,6 +6,8 @@ from pathlib import Path
 
 import numpy as np
 
+from .._serialization import load_model
+
 _ADAM_BETA1 = 0.9
 _ADAM_BETA2 = 0.999
 _ADAM_EPS = 1e-8
@@ -299,4 +301,4 @@ class ScratchLogisticRegression:
     @classmethod
     def load(cls, path):
         with Path(path).open("rb") as source:
-            return pickle.load(source)
+            return load_model(source)

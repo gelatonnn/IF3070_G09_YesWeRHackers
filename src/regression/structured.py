@@ -5,6 +5,8 @@ from pathlib import Path
 
 import numpy as np
 
+from .._serialization import load_model
+
 
 # Referensi: van de Wiel et al. (2016), Group-regularized ridge regression, arXiv:1411.3496.
 class StructuredRegressor:
@@ -57,4 +59,4 @@ class StructuredRegressor:
     @classmethod
     def load(cls, path):
         with Path(path).open("rb") as source:
-            return pickle.load(source)
+            return load_model(source)

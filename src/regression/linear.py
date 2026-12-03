@@ -6,6 +6,8 @@ from pathlib import Path
 
 import numpy as np
 
+from .._serialization import load_model
+
 _OBJ_NOISE = 1e-12
 _MAX_HALVINGS = 100
 _MAX_CHUNK_ROWS = 1024
@@ -237,4 +239,4 @@ class ScratchLinearRegression:
     @classmethod
     def load(cls, path):
         with Path(path).open("rb") as source:
-            return pickle.load(source)
+            return load_model(source)
